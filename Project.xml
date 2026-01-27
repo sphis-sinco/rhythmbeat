@@ -90,4 +90,6 @@
 	<!-- _________________________________ Custom _______________________________ -->
 
 	<!--Place custom nodes like icons here-->
+
+	<haxeflag name="--dce full" if="release"/>
 </project>
