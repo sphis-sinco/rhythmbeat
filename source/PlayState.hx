@@ -14,6 +14,7 @@ class PlayState extends FlxState
 		super.create();
 
 		ratingGroup.initRatings();
+		add(ratingGroup);
 	}
 
 	override public function update(elapsed:Float)
