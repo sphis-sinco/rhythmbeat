@@ -30,12 +30,12 @@ class PlayState extends FlxState
 
 		add(notes);
 
-		this.time = Date.now().getTime().MS_S() - startTime;
-
-		new FlxTimer().start(1 / 5, function(t)
+		new FlxTimer().start(1 / 2, function(t)
 		{
-			var note = new Note(time + 128, -FlxG.height);
+			var note = new Note(time + 100, -FlxG.height);
 			notes.add(note);
+
+			trace('new note: ${note.time}');
 		}, 0);
 	}
 
