@@ -35,9 +35,7 @@ class PlayState extends FlxState
 		rating_bad2 = new RatingLine(rating_ok2.y + rating_ok2.height, BAD);
 
 		for (rating in [rating_bad1, rating_bad2, rating_good, rating_ok1, rating_ok2])
-		{
 			newRating(rating);
-		}
 	}
 
 	public var ratings:Map<Rating, Array<RatingLine>> = [];
@@ -52,5 +50,7 @@ class PlayState extends FlxState
 		ratings.set(ratingLine.rating, rating);
 
 		add(ratingLine);
+
+		trace(ratingLine.ID + ' : ' + ratingLine.rating);
 	}
 }
