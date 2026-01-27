@@ -14,9 +14,14 @@ class PlayState extends FlxState
 
 	public var notes:FlxTypedContainer<Note> = new FlxTypedContainer<Note>();
 
+	public var startTime:Float = 0;
+	public var time:Float = 0;
+
 	override public function create()
 	{
 		super.create();
+
+		this.startTime = Date.now().getTime();
 
 		ratingGroup.initRatings();
 		add(ratingGroup);
@@ -25,7 +30,7 @@ class PlayState extends FlxState
 
 		new FlxTimer().start(1 / 5, function(t)
 		{
-			var note = new Note(FlxG.height);
+			var note = new Note(time + 128, -FlxG.height);
 			notes.add(note);
 		}, 0);
 	}
@@ -36,9 +41,13 @@ class PlayState extends FlxState
 	{
 		super.update(elapsed);
 
+		this.time = Date.now().getTime() - startTime;
+		FlxG.watch.addQuick('time', time);
+
 		for (note in notes)
 		{
-			note.y -= 16;
+			note.y -= (note.time - this.time) * note.height;
+			FlxG.watch.addQuick('note_${note.time}.y', note.y);
 
 			if (!hitNoteh && note.y < 300)
 				if (FlxG.keys.justReleased.SPACE)
