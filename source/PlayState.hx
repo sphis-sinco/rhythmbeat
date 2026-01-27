@@ -8,6 +8,8 @@ import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.FlxState;
 
+using TimeUtil;
+
 class PlayState extends FlxState
 {
 	public var ratingGroup:RatingGroup = new RatingGroup();
@@ -21,12 +23,14 @@ class PlayState extends FlxState
 	{
 		super.create();
 
-		this.startTime = Date.now().getTime();
+		this.startTime = Date.now().getTime().MS_S();
 
 		ratingGroup.initRatings();
 		add(ratingGroup);
 
 		add(notes);
+
+		this.time = Date.now().getTime().MS_S() - startTime;
 
 		new FlxTimer().start(1 / 5, function(t)
 		{
@@ -41,7 +45,7 @@ class PlayState extends FlxState
 	{
 		super.update(elapsed);
 
-		this.time = Date.now().getTime() - startTime;
+		this.time = Date.now().getTime().MS_S() - startTime;
 		FlxG.watch.addQuick('time', time);
 
 		for (note in notes)
