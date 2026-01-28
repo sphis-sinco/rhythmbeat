@@ -28,7 +28,7 @@ class PlayState extends FlxState
 		super.create();
 
 		this.startTime = Date.now().getTime();
-		timeOffset = 5.MS_S();
+		timeOffset = -5.S_MS();
 
 		ratingGroup.initRatings();
 		add(ratingGroup);
@@ -43,7 +43,7 @@ class PlayState extends FlxState
 			// trace('new note: ${note.time}');
 		}, 0);
 		
-		this.time = timeOffset.MS_S();
+		this.time = timeOffset;
 	}
 
 	var hitNoteh:Bool = false;
