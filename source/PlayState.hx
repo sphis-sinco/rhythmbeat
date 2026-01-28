@@ -28,22 +28,13 @@ class PlayState extends FlxState
 		super.create();
 
 		this.startTime = Date.now().getTime();
-		timeOffset = 0.S_MS();
 
 		ratingGroup.initRatings();
 		add(ratingGroup);
 
 		add(notes);
 
-		new FlxTimer().start(1 / 2, function(t)
-		{
-			var note = new Note(time + FlxG.random.float(10, 20));
-			notes.add(note);
-
-			// trace('new note: ${note.time}');
-		}, 0);
-		
-		this.time = timeOffset;
+		this.time = timeOffset.S_MS();
 	}
 
 	var hitNoteh:Bool = false;
@@ -55,7 +46,14 @@ class PlayState extends FlxState
 		this.time += elapsed;
 		FlxG.watch.addQuick('time', time);
 
-		var i = 0;
+		if (FlxG.keys.justReleased.R)
+			notes.add(new Note(time + 4.S_MS()));
+
+		checkNotes();
+	}
+
+	public function checkNotes()
+	{
 		for (note in notes)
 		{
 			// the * _ is so higher scroll speeds actually feel fast
@@ -64,11 +62,41 @@ class PlayState extends FlxState
 			if (this.time > note.time)
 				note.alpha = 1 - ((this.time / note.time) / 100);
 
-			i++;
-			// FlxG.watch.addQuick('note.$i', note.y);
+			var input_JR = FlxG.keys.justReleased.SPACE;
+			var hitnote:Bool = false;
 
-			if (note.alpha == 0)
+			for (rating_enum => rating_array in ratingGroup.ratings)
+			{
+				if (hitnote)
+					break;
+
+				for (rating_line in rating_array)
+					if (note.overlaps(rating_line) && input_JR)
+					{
+						trace('u got a : ' + rating_enum);
+						hitnote = true;
+					}
+			}
+
+			if (input_JR && !hitnote)
+			{
+				trace('u got a : ' + Rating.BAD);
+				hitnote = true;
+			}
+
+			if (note.alpha == 0 || hitnote)
 				byeNote(note);
+		}
+	}
+
+	public function scoreOnRating(rating:Rating)
+	{
+		switch (rating)
+		{
+			case MISS:
+			case BAD:
+			case OK:
+			case GOOD:
 		}
 	}
 

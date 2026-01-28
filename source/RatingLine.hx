@@ -29,11 +29,13 @@ enum abstract Rating(FlxColor) from FlxColor to FlxColor
 	var GOOD = FlxColor.LIME;
 	var OK = FlxColor.ORANGE;
 	var BAD = FlxColor.RED;
+	var MISS = FlxColor.GRAY;
 
 	function toString():String { 
 		if (this == GOOD) return 'GOOD';
 		if (this == OK) return 'OK';
 		if (this == BAD) return 'BAD';
+		if (this == MISS) return 'MISS';
 
 		return 'UNKNOWN';
 	}
