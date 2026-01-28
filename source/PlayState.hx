@@ -28,7 +28,7 @@ class PlayState extends FlxState
 		super.create();
 
 		this.startTime = Date.now().getTime();
-		timeOffset = -5.S_MS();
+		timeOffset = 0.S_MS();
 
 		ratingGroup.initRatings();
 		add(ratingGroup);
