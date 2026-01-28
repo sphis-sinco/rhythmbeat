@@ -7,7 +7,7 @@ class Note extends FlxSprite
 {
 	public var time:Float = 0;
 
-	override public function new(time:Float, ?y:Float)
+	override public function new(time:Float)
 	{
 		super(y);
 

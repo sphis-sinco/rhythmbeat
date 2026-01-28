@@ -23,7 +23,7 @@ class PlayState extends FlxState
 	{
 		super.create();
 
-		this.startTime = Date.now().getTime().MS_S();
+		this.startTime = Date.now().getTime();
 
 		ratingGroup.initRatings();
 		add(ratingGroup);
@@ -32,7 +32,7 @@ class PlayState extends FlxState
 
 		new FlxTimer().start(1 / 2, function(t)
 		{
-			var note = new Note(time + 100, -FlxG.height);
+			var note = new Note(time + 128);
 			notes.add(note);
 
 			trace('new note: ${note.time}');
@@ -45,13 +45,16 @@ class PlayState extends FlxState
 	{
 		super.update(elapsed);
 
-		this.time = Date.now().getTime().MS_S() - startTime;
+		this.time = (Date.now().getTime() - startTime).MS_S();
 		FlxG.watch.addQuick('time', time);
 
+		var i = 0;
 		for (note in notes)
 		{
-			note.y -= (note.time - this.time) * note.height;
-			FlxG.watch.addQuick('note_${note.time}.y', note.y);
+			note.y = (note.time - this.time) * note.height;
+
+			i++;
+			FlxG.watch.addQuick('note.$i (${note.time})', note.y);
 
 			if (!hitNoteh && note.y < 300)
 				if (FlxG.keys.justReleased.SPACE)
