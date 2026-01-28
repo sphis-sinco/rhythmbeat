@@ -20,7 +20,7 @@ class PlayState extends FlxState
 	public var time:Float = 0;
 	public var timeOffset:Float = 0;
 
-	public var SONG_SPEED:Float = 3;
+	public var SONG_SPEED:Float = 5;
 
 	override public function create()
 	{
@@ -35,7 +35,7 @@ class PlayState extends FlxState
 
 		new FlxTimer().start(1 / 2, function(t)
 		{
-			var note = new Note(time + FlxG.random.float(0, 64));
+			var note = new Note(time + FlxG.random.float(64, 128));
 			notes.add(note);
 
 			trace('new note: ${note.time}');
@@ -56,12 +56,15 @@ class PlayState extends FlxState
 		var i = 0;
 		for (note in notes)
 		{
-			note.y = ((note.time - this.time) * (note.height * SONG_SPEED));
+			note.y = ((note.time - this.time) * note.height) * SONG_SPEED;
+
+			if (this.time > note.time)
+				note.alpha = 1 - ((this.time / note.time) / 100);
 
 			i++;
-			FlxG.watch.addQuick('note.$i (${note.time})', note.y);
+			FlxG.watch.addQuick('note.$i', note.y);
 
-			if (note.y < -64)
+			if (note.alpha == 0)
 				byeNote(note);
 		}
 	}
