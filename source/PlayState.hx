@@ -23,6 +23,8 @@ class PlayState extends FlxState
 	public var SONG_SPEED:Float = 2;
 	public final SONG_SPEED_MULTIPLIER_FOR_SPEED:Float = 20;
 
+	public var SCORE:Int = 0;
+
 	override public function create()
 	{
 		super.create();
@@ -78,15 +80,17 @@ class PlayState extends FlxState
 				for (rating_line in rating_array)
 					if (note.overlaps(rating_line) && input_JR)
 					{
-						trace('u got a : ' + rating_enum);
+						scoreOnRating(rating_enum);
 						hitnote = true;
 					}
 			}
 
-			if (input_JR && !hitnote)
+			if (input_JR && !hitnote || note.alpha == 0)
 			{
-				trace('u got a : ' + Rating.BAD);
-				hitnote = true;
+				scoreOnRating(Rating.MISS);
+
+				if (note.alpha != 0)
+					hitnote = true;
 			}
 
 			if (note.alpha == 0 || hitnote)
@@ -96,12 +100,17 @@ class PlayState extends FlxState
 
 	public function scoreOnRating(rating:Rating)
 	{
+		trace('u got a : ' + rating);
 		switch (rating)
 		{
 			case MISS:
+				SCORE -= 50;
 			case BAD:
+				SCORE += 50;
 			case OK:
+				SCORE += 100;
 			case GOOD:
+				SCORE += 200;
 		}
 	}
 
