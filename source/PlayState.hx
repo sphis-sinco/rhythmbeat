@@ -1,3 +1,4 @@
+import lime.utils.Assets;
 import flixel.tweens.FlxTween;
 import play.Note;
 import flixel.group.FlxContainer.FlxTypedContainer;
@@ -41,8 +42,11 @@ class PlayState extends FlxState
 
 		this.time = timeOffset.S_MS();
 
-		for (thing in [100, 350, 500, 400, 600, 800])
-			addNote(thing);
+		for (thing in Assets.getText('assets/data/songs/test.txt').split('\n'))
+		{
+			trace(thing);
+			addNote(Std.parseFloat(thing));
+		}
 	}
 
 	var hitNoteh:Bool = false;
