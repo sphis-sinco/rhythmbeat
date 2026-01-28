@@ -20,7 +20,7 @@ class PlayState extends FlxState
 	public var time:Float = 0;
 	public var timeOffset:Float = 0;
 
-	public var SONG_SPEED:Float = 5;
+	public var SONG_SPEED:Float = 2;
 	public final SONG_SPEED_MULTIPLIER_FOR_SPEED:Float = 20;
 
 	override public function create()
