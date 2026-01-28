@@ -13,7 +13,7 @@ class Note extends FlxSprite
 
 		this.time = time;
 
-		makeGraphic(16, 16, FlxColor.WHITE);
+		makeGraphic(64, 64, FlxColor.WHITE);
 		screenCenter(X);
 	}
 }
