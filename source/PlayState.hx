@@ -51,25 +51,25 @@ class PlayState extends FlxState
 		this.time += elapsed;
 		FlxG.watch.addQuick('time', time);
 
-		if (noteInputTick > 0)
-			noteInputTick--;
-		else
+		for (tick in noteInputTick)
+			if (tick > 0)
+				tick--;
 
 		if (FlxG.keys.justReleased.R)
-			addNote(time + elapsed * 100);
+			addNote(time + elapsed * 100, FlxG.random.int(0, 2));
 
 		checkNotes();
 	}
 
-	public function addNote(time:Float)
+	public function addNote(time:Float, id:Int = 0)
 	{
 		totalNote++;
-		var n = new Note(time);
+		var n = new Note(time, id);
 		n.ID = totalNote;
 		notes.add(n);
 	}
 
-	var noteInputTick:Int = 0;
+	var noteInputTick:Array<Int> = [0, 0, 0];
 
 	public function checkNotes()
 	{
@@ -88,11 +88,11 @@ class PlayState extends FlxState
 			if (this.time > note.time)
 				note.alpha -= 1 / 100;
 
-			var input_JP = FlxG.keys.justPressed.SPACE;
+			var input_JP = FlxG.keys.anyJustPressed(note.getInputsForID(note.id));
 
-			if (input_JP && noteInputTick == 0)
+			if (input_JP && noteInputTick[note.ID] == 0)
 			{
-				noteInputTick = 2;
+				noteInputTick[note.ID] = 2;
 
 				if (note.alpha == 0)
 					scoreOnRating(Rating.MISS);
