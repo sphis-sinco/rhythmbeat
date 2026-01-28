@@ -7,32 +7,32 @@ import RatingLine;
 
 class RatingGroup extends FlxTypedContainer<FlxSprite>
 {
-	var rating_bad_before:RatingLine;
-	var rating_ok_before:RatingLine;
+	public var bad_before:RatingLine;
+	public var ok_before:RatingLine;
 
-	var rating_good:RatingLine;
+	public var good:RatingLine;
 
-	var rating_ok_after:RatingLine;
-	var rating_bad_after:RatingLine;
+	public var ok_after:RatingLine;
+	public var bad_after:RatingLine;
 
 	public function initRatings()
 	{
 		var height = 80;
 
-		rating_good = new RatingLine(200, GOOD, height);
+		good = new RatingLine(200, GOOD, height);
 
-		rating_ok_after = new RatingLine(rating_good.y - rating_good.height, OK, height);
-		rating_bad_after = new RatingLine(rating_ok_after.y - rating_ok_after.height, BAD, height);
+		ok_after = new RatingLine(good.y - good.height, OK, height);
+		bad_after = new RatingLine(ok_after.y - ok_after.height, BAD, height);
 
-		rating_ok_before = new RatingLine(rating_good.y + rating_good.height, OK, height);
-		rating_bad_before = new RatingLine(rating_ok_before.y + rating_ok_before.height, BAD, height);
+		ok_before = new RatingLine(good.y + good.height, OK, height);
+		bad_before = new RatingLine(ok_before.y + ok_before.height, BAD, height);
 
 		for (rating in [
-			rating_bad_after,
-			rating_bad_before,
-			rating_good,
-			rating_ok_after,
-			rating_ok_before
+			bad_after,
+			bad_before,
+			good,
+			ok_after,
+			ok_before
 		])
 			newRating(rating);
 	}

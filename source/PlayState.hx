@@ -28,6 +28,10 @@ class PlayState extends FlxState
 
 	var totalNote:Int = 0;
 
+	var leftTopNote:Note = new Note(0, 0);
+	var downTopNote:Note = new Note(0, 1);
+	var rightTopNote:Note = new Note(0, 2);
+
 	override public function create()
 	{
 		super.create();
@@ -38,6 +42,12 @@ class PlayState extends FlxState
 		add(ratingGroup);
 
 		add(notes);
+
+		for (topnote in [leftTopNote, downTopNote, rightTopNote])
+		{
+			topnote.y = ratingGroup.good.y;
+			add(topnote);
+		}
 
 		this.time = timeOffset.S_MS();
 	}
@@ -51,9 +61,14 @@ class PlayState extends FlxState
 		this.time += elapsed;
 		FlxG.watch.addQuick('time', time);
 
-		for (tick in noteInputTick)
-			if (tick > 0)
-				tick--;
+		if (noteInputTick[0] > 0)
+			noteInputTick[0]--;
+
+		if (noteInputTick[1] > 0)
+			noteInputTick[1]--;
+
+		if (noteInputTick[2] > 0)
+			noteInputTick[2]--;
 
 		if (FlxG.keys.justReleased.R)
 			addNote(time + elapsed * 100, FlxG.random.int(0, 2));
@@ -68,8 +83,6 @@ class PlayState extends FlxState
 		n.ID = totalNote;
 		notes.add(n);
 	}
-
-	var noteInputTick:Array<Int> = [0, 0, 0];
 
 	public function checkNotes()
 	{
@@ -94,14 +107,15 @@ class PlayState extends FlxState
 			{
 				noteInputTick[note.ID] = 2;
 
-				if (note.alpha == 0)
-					scoreOnRating(Rating.MISS);
-				else
+				if (note.alpha != 0)
 					inputQueue.push(note);
 			}
 
 			if (note.alpha == 0)
+			{
+				scoreOnRating(Rating.MISS);
 				byeNote(note);
+			}
 		}
 
 		for (note in inputQueue)
