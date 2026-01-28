@@ -47,7 +47,7 @@ class PlayState extends FlxState
 		FlxG.watch.addQuick('time', time);
 
 		if (FlxG.keys.justReleased.R)
-			notes.add(new Note(time + 100));
+			notes.add(new Note(time + elapsed * 10));
 
 		checkNotes();
 	}
@@ -56,11 +56,16 @@ class PlayState extends FlxState
 	{
 		for (note in notes)
 		{
+			var getNoteYWithMultOffset = function(off:Float = 1.0)
+			{
+				return (((note.time * off) - this.time) * note.height) * (SONG_SPEED * SONG_SPEED_MULTIPLIER_FOR_SPEED);
+			}
+
 			// the * _ is so higher scroll speeds actually feel fast
-			note.y = ((note.time - this.time) * note.height) * (SONG_SPEED * SONG_SPEED_MULTIPLIER_FOR_SPEED);
+			note.y = getNoteYWithMultOffset(1.0);
 
 			if (this.time > note.time)
-				note.alpha = 1 - ((this.time / note.time) / 100);
+				note.alpha -= 1 / 100;
 
 			var input_JR = FlxG.keys.justReleased.SPACE;
 			var hitnote:Bool = false;
