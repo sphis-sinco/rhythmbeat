@@ -19,7 +19,8 @@ class RatingGroup extends FlxTypedContainer<FlxSprite>
 	{
 		var height = 80;
 
-		rating_good = new RatingLine(200, GOOD, height);
+		rating_good = new RatingLine(120, GOOD, height);
+		rating_good.screenCenter(Y);
 
 		rating_ok_after = new RatingLine(rating_good.y - rating_good.height, OK, height);
 		rating_bad_after = new RatingLine(rating_ok_after.y - rating_ok_after.height, BAD, height);
