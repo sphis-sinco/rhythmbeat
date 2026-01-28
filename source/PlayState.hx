@@ -21,6 +21,7 @@ class PlayState extends FlxState
 	public var timeOffset:Float = 0;
 
 	public var SONG_SPEED:Float = 5;
+	public final SONG_SPEED_MULTIPLIER_FOR_SPEED:Float = 20;
 
 	override public function create()
 	{
@@ -35,10 +36,10 @@ class PlayState extends FlxState
 
 		new FlxTimer().start(1 / 2, function(t)
 		{
-			var note = new Note(time + FlxG.random.float(64, 128));
+			var note = new Note(time + FlxG.random.float(10, 20));
 			notes.add(note);
 
-			trace('new note: ${note.time}');
+			// trace('new note: ${note.time}');
 		}, 0);
 
 		timeOffset = 5.MS_S();
@@ -56,13 +57,14 @@ class PlayState extends FlxState
 		var i = 0;
 		for (note in notes)
 		{
-			note.y = ((note.time - this.time) * note.height) * SONG_SPEED;
+			// the * _ is so higher scroll speeds actually feel fast
+			note.y = ((note.time - this.time) * note.height) * (SONG_SPEED * SONG_SPEED_MULTIPLIER_FOR_SPEED);
 
 			if (this.time > note.time)
 				note.alpha = 1 - ((this.time / note.time) / 100);
 
 			i++;
-			FlxG.watch.addQuick('note.$i', note.y);
+			// FlxG.watch.addQuick('note.$i', note.y);
 
 			if (note.alpha == 0)
 				byeNote(note);
