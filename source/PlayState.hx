@@ -1,3 +1,4 @@
+import flixel.tweens.FlxTween;
 import play.Note;
 import flixel.group.FlxContainer.FlxTypedContainer;
 import flixel.util.FlxTimer;
@@ -25,6 +26,8 @@ class PlayState extends FlxState
 
 	public var SCORE:Int = 0;
 
+	var totalNote:Int = 0;
+
 	override public function create()
 	{
 		super.create();
@@ -48,14 +51,30 @@ class PlayState extends FlxState
 		this.time += elapsed;
 		FlxG.watch.addQuick('time', time);
 
+		if (noteInputTick > 0)
+			noteInputTick--;
+		else
+
 		if (FlxG.keys.justReleased.R)
-			notes.add(new Note(time + elapsed * 20));
+			addNote(time + elapsed * 100);
 
 		checkNotes();
 	}
 
+	public function addNote(time:Float)
+	{
+		totalNote++;
+		var n = new Note(time);
+		n.ID = totalNote;
+		notes.add(n);
+	}
+
+	var noteInputTick:Int = 0;
+
 	public function checkNotes()
 	{
+		var inputQueue:Array<Note> = [];
+
 		for (note in notes)
 		{
 			var getNoteYWithMultOffset = function(off:Float = 1.0)
@@ -69,7 +88,24 @@ class PlayState extends FlxState
 			if (this.time > note.time)
 				note.alpha -= 1 / 100;
 
-			var input_JR = FlxG.keys.justReleased.SPACE;
+			var input_JP = FlxG.keys.justPressed.SPACE;
+
+			if (input_JP && noteInputTick == 0)
+			{
+				noteInputTick = 2;
+
+				if (note.alpha == 0)
+					scoreOnRating(Rating.MISS);
+				else
+					inputQueue.push(note);
+			}
+
+			if (note.alpha == 0)
+				byeNote(note);
+		}
+
+		for (note in inputQueue)
+		{
 			var hitnote:Bool = false;
 
 			for (rating_enum => rating_array in ratingGroup.ratings)
@@ -78,22 +114,24 @@ class PlayState extends FlxState
 					break;
 
 				for (rating_line in rating_array)
-					if (note.overlaps(rating_line) && input_JR)
+					if (note.overlaps(rating_line))
 					{
+						rating_line.alpha += .2;
+						FlxTween.cancelTweensOf(rating_line);
+						FlxTween.tween(rating_line, {alpha: .1}, .1);
+
 						scoreOnRating(rating_enum);
 						hitnote = true;
 					}
 			}
 
-			if (input_JR && !hitnote || note.alpha == 0)
+			if (!hitnote)
 			{
 				scoreOnRating(Rating.MISS);
-
-				if (note.alpha != 0)
-					hitnote = true;
+				hitnote = true;
 			}
 
-			if (note.alpha == 0 || hitnote)
+			if (hitnote)
 				byeNote(note);
 		}
 	}
