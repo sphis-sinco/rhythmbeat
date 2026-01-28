@@ -54,9 +54,6 @@ class PlayState extends FlxState
 		if (noteInputTick > 0)
 			noteInputTick--;
 		
-		if (FlxG.keys.justReleased.R)
-			addNote(time + elapsed * 100);
-
 		checkNotes();
 	}
 
