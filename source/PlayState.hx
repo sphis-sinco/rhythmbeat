@@ -45,7 +45,7 @@ class PlayState extends FlxState
 		for (thing in Assets.getText('assets/data/songs/test.txt').split('\n'))
 		{
 			trace(thing);
-			addNote(Std.parseFloat(thing));
+			addNote(Std.parseFloat(thing).MS_S());
 		}
 	}
 
@@ -93,7 +93,7 @@ class PlayState extends FlxState
 
 			var input_JP = FlxG.keys.justPressed.SPACE;
 
-			if (input_JP && noteInputTick == 0)
+			if (input_JP && noteInputTick == 0 && ((note.time / this.time) > 0.8))
 			{
 				noteInputTick = 2;
 
