@@ -47,7 +47,7 @@ class PlayState extends FlxState
 		FlxG.watch.addQuick('time', time);
 
 		if (FlxG.keys.justReleased.R)
-			notes.add(new Note(time + elapsed * 10));
+			notes.add(new Note(time + elapsed * 20));
 
 		checkNotes();
 	}

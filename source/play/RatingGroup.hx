@@ -17,13 +17,15 @@ class RatingGroup extends FlxTypedContainer<FlxSprite>
 
 	public function initRatings()
 	{
-		rating_good = new RatingLine(80, GOOD);
+		var height = 40;
 
-		rating_ok_after = new RatingLine(rating_good.y - rating_good.height, OK);
-		rating_bad_after = new RatingLine(rating_ok_after.y - rating_ok_after.height, BAD);
+		rating_good = new RatingLine(120, GOOD, height);
 
-		rating_ok_before = new RatingLine(rating_good.y + rating_good.height, OK);
-		rating_bad_before = new RatingLine(rating_ok_before.y + rating_ok_before.height, BAD);
+		rating_ok_after = new RatingLine(rating_good.y - rating_good.height, OK, height);
+		rating_bad_after = new RatingLine(rating_ok_after.y - rating_ok_after.height, BAD, height);
+
+		rating_ok_before = new RatingLine(rating_good.y + rating_good.height, OK, height);
+		rating_bad_before = new RatingLine(rating_ok_before.y + rating_ok_before.height, BAD, height);
 
 		for (rating in [
 			rating_bad_after,
