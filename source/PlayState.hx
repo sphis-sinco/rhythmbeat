@@ -43,6 +43,8 @@ class PlayState extends FlxState
 		}, 0);
 
 		timeOffset = 5.MS_S();
+		
+		this.time = (startTime - timeOffset).MS_S();
 	}
 
 	var hitNoteh:Bool = false;
@@ -51,7 +53,7 @@ class PlayState extends FlxState
 	{
 		super.update(elapsed);
 
-		this.time = ((Date.now().getTime() - startTime) - timeOffset).MS_S();
+		this.time += elapsed;
 		FlxG.watch.addQuick('time', time);
 
 		var i = 0;
