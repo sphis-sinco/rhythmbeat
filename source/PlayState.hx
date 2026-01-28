@@ -40,6 +40,9 @@ class PlayState extends FlxState
 		add(notes);
 
 		this.time = timeOffset.S_MS();
+
+		for (thing in [100, 350, 500, 400, 600, 800])
+			addNote(thing);
 	}
 
 	var hitNoteh:Bool = false;
@@ -53,7 +56,7 @@ class PlayState extends FlxState
 
 		if (noteInputTick > 0)
 			noteInputTick--;
-		
+
 		checkNotes();
 	}
 
